@@ -1,5 +1,5 @@
 (function () {
-  const grid = document.getElementById("gallery");
+  const grid = document.getElementById("project-grid");
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
   const lbCap = document.getElementById("lb-caption");
@@ -16,17 +16,15 @@
 
   photos.forEach((p, i) => {
     const fig = document.createElement("figure");
-    fig.className = "card";
+    fig.className = "photo";
     fig.tabIndex = 0;
     const meta = label(p);
-    const hasLabel = p.project || p.location || p.caption;
     fig.innerHTML = `
-      ${hasLabel ? `<figcaption class="label">
-        ${p.project ? `<strong>${esc(p.project)}</strong>` : ""}
-        ${p.location ? `<span>${esc(p.location)}</span>` : ""}
-        ${p.caption ? `<span>${esc(p.caption)}</span>` : ""}
-      </figcaption>` : ""}
-      <div class="frame"><img src="${esc(p.src)}" alt="${esc(p.caption || meta || "IFAD field photograph")}" loading="lazy"></div>`;
+      <img src="${esc(p.src)}" alt="${esc(p.caption || meta || "IFAD project photo")}" loading="lazy">
+      ${meta || p.caption ? `<figcaption>
+        ${meta ? `<span class="loc">${esc(meta)}</span>` : ""}
+        ${p.caption ? `<span class="cap">${esc(p.caption)}</span>` : ""}
+      </figcaption>` : ""}`;
     const open = () => openLightbox(i);
     fig.addEventListener("click", open);
     fig.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
@@ -65,7 +63,5 @@
     if (e.key === "ArrowRight") step(1);
   });
 
-  const y = new Date().getFullYear();
-  document.getElementById("year").textContent = y;
-  document.getElementById("year-top").textContent = y;
+  document.getElementById("year").textContent = new Date().getFullYear();
 })();
