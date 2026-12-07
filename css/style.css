@@ -1,10 +1,10 @@
 :root {
-  --bg: #f6f3ee;
-  --ink: #1c1b19;
-  --muted: #6d685f;
-  --line: #d9d3c8;
-  --accent: #4f6b3a;      /* field green */
-  --card: #ebe6dc;
+  --bg: #efe5d6;        /* warm beige */
+  --ink: #3a2a1f;       /* dark brown */
+  --muted: #7d6858;
+  --line: #d5c3ab;
+  --accent: #8b5a3c;    /* earthy brown */
+  --card: #e3d4bf;
   --serif: "Fraunces", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, sans-serif;
 }
@@ -27,7 +27,7 @@ img { display: block; max-width: 100%; }
   position: sticky; top: 0; z-index: 10;
   display: flex; justify-content: space-between; align-items: center;
   padding: 1.1rem clamp(1.25rem, 5vw, 4rem);
-  background: rgba(246, 243, 238, 0.92);
+  background: rgba(239, 229, 214, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -89,13 +89,13 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 
 /* Lightbox */
 .lightbox {
-  position: fixed; inset: 0; z-index: 50; background: rgba(15,15,14,.95);
+  position: fixed; inset: 0; z-index: 50; background: rgba(33,23,16,.96);
   display: none; align-items: center; justify-content: center; padding: 2rem;
 }
 .lightbox.open { display: flex; }
 .lightbox figure { max-width: 90vw; max-height: 88vh; text-align: center; }
 .lightbox img { max-height: 80vh; margin: 0 auto; }
-.lightbox figcaption { color: #cfc9be; margin-top: 1rem; font-size: .9rem; }
+.lightbox figcaption { color: #d9c8b2; margin-top: 1rem; font-size: .9rem; }
 .lightbox button {
   position: absolute; background: none; border: 0; color: #fff; cursor: pointer;
   font-size: 2.5rem; line-height: 1; padding: .5rem 1rem; opacity: .75;
