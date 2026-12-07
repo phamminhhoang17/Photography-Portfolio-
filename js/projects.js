@@ -22,5 +22,8 @@ const PHOTOS = [
   { src: "images/photo-08.jpg", project: "", location: "", caption: "" },
   { src: "images/photo-09.jpg", project: "", location: "", caption: "" },
   { src: "images/photo-10.jpg", project: "", location: "", caption: "" },
-  { src: "images/photo-11.jpg", project: "", location: "", caption: "" }
+  { src: "images/photo-11.jpg", project: "", location: "", caption: "" },
+  { src: "images/photo-12.jpg", project: "", location: "", caption: "" },
+  { src: "images/photo-13.jpg", project: "", location: "", caption: "" },
+  { src: "images/photo-14.jpg", project: "", location: "", caption: "" }
 ];
