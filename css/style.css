@@ -81,8 +81,10 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 
 /* Contact */
 .contact { text-align: center; }
-.contact h2 { margin-bottom: 1.5rem; }
-.contact-line a { font-size: 1.2rem; text-decoration: none; border-bottom: 1px solid var(--ink); }
+.contact-line { margin-top: 1rem; }
+.contact-label { display: block; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+.contact-line a { font-size: 1.2rem; text-decoration: none; border-bottom: 1px solid var(--ink); overflow-wrap: anywhere; }
+.contact-line a:hover { color: var(--accent); border-color: var(--accent); }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 2rem; text-align: center; font-size: .8rem; color: var(--muted); }

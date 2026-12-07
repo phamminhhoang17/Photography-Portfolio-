@@ -25,7 +25,7 @@ Nên nén ảnh về cạnh dài ~2000px, dung lượng < 500 KB để trang t�
 
 ## Sửa thông tin liên hệ
 
-Trong `index.html`, tìm `your.email@example.com` và thay bằng email thật.
+Email và số điện thoại nằm ở phần `id="contact"` trong `index.html`.
 
 ## Đưa lên mạng bằng GitHub Pages
 
