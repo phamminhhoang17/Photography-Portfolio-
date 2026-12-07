@@ -7,30 +7,20 @@ Trang portfolio tĩnh (HTML/CSS/JS thuần), chạy được trên GitHub Pages.
 ```
 index.html        Trang chính
 css/style.css     Giao diện
-js/projects.js    ← DANH SÁCH DỰ ÁN IFAD (chỉ cần sửa file này)
-js/main.js        Hiển thị thẻ dự án + lightbox xem ảnh
-images/           Đặt ảnh vào đây, mỗi dự án một thư mục con
+js/projects.js    ← DANH SÁCH ẢNH (chỉ cần sửa file này)
+js/main.js        Hiển thị lưới ảnh + lightbox xem ảnh
+images/           Ảnh đã nén
 ```
 
-## Thêm một dự án IFAD
+## Thêm / sửa thông tin ảnh
 
-1. Tạo thư mục ảnh, ví dụ `images/ifad-cbrip-ninh-thuan/`, và chép ảnh vào.
-2. Mở `js/projects.js`, thêm một khối:
+Mỗi ảnh hiển thị riêng (không gộp theo dự án). Mở `js/projects.js`, mỗi ảnh là một dòng:
 
 ```js
-{
-  title: "Tên dự án / chương trình IFAD",
-  location: "Quốc gia / tỉnh / vùng",
-  year: "2025",                       // không bắt buộc
-  summary: "Mô tả ngắn 1–2 câu.",     // không bắt buộc
-  photos: [
-    { src: "images/ifad-cbrip-ninh-thuan/01.jpg", caption: "Chú thích ảnh" },
-    { src: "images/ifad-cbrip-ninh-thuan/02.jpg", caption: "" }
-  ]
-}
+{ src: "images/photo-01.jpg", project: "Tên dự án IFAD", location: "Tỉnh, Quốc gia", caption: "Chú thích" },
 ```
 
-Ảnh đầu tiên là ảnh bìa. Dự án chưa có ảnh sẽ hiện khung "Photos coming soon".
+Các ô để trống sẽ được ẩn. Muốn thêm ảnh: chép ảnh vào `images/` rồi thêm một dòng mới.
 Nên nén ảnh về cạnh dài ~2000px, dung lượng < 500 KB để trang tải nhanh.
 
 ## Sửa thông tin liên hệ

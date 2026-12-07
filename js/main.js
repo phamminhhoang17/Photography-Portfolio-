@@ -3,48 +3,42 @@
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
   const lbCap = document.getElementById("lb-caption");
-  let current = { photos: [], index: 0 };
+  const photos = typeof PHOTOS !== "undefined" ? PHOTOS : [];
+  let index = 0;
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, c =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
+  function label(p) {
+    return [p.project, p.location].filter(Boolean).join(" · ");
+  }
 
-  (window.PROJECTS || PROJECTS || []).forEach((p, i) => {
-    const photos = p.photos || [];
-    const card = document.createElement("article");
-    card.className = "project-card";
-    const cover = photos.length
-      ? `<img src="${esc(photos[0].src)}" alt="${esc(photos[0].caption || p.title)}" loading="lazy">`
-      : `<div class="placeholder"><span>Photos coming soon</span></div>`;
-    card.innerHTML = `
-      <div class="cover">${cover}
-        ${photos.length > 1 ? `<span class="count">${photos.length} photos</span>` : ""}
-      </div>
-      <div class="meta">
-        <p class="num">${String(i + 1).padStart(2, "0")}</p>
-        <h3>${esc(p.title)}</h3>
-        <p class="loc">${esc(p.location)}${p.year ? " · " + esc(p.year) : ""}</p>
-        ${p.summary ? `<p class="summary">${esc(p.summary)}</p>` : ""}
-      </div>`;
-    if (photos.length) {
-      card.classList.add("clickable");
-      card.tabIndex = 0;
-      const open = () => openLightbox(photos, 0);
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
-    }
-    grid.appendChild(card);
+  photos.forEach((p, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "photo";
+    fig.tabIndex = 0;
+    const meta = label(p);
+    fig.innerHTML = `
+      <img src="${esc(p.src)}" alt="${esc(p.caption || meta || "IFAD project photo")}" loading="lazy">
+      ${meta || p.caption ? `<figcaption>
+        ${meta ? `<span class="loc">${esc(meta)}</span>` : ""}
+        ${p.caption ? `<span class="cap">${esc(p.caption)}</span>` : ""}
+      </figcaption>` : ""}`;
+    const open = () => openLightbox(i);
+    fig.addEventListener("click", open);
+    fig.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+    grid.appendChild(fig);
   });
 
   function show() {
-    const ph = current.photos[current.index];
-    lbImg.src = ph.src;
-    lbImg.alt = ph.caption || "";
-    lbCap.textContent = ph.caption || "";
+    const p = photos[index];
+    lbImg.src = p.src;
+    lbImg.alt = p.caption || label(p);
+    lbCap.textContent = [label(p), p.caption].filter(Boolean).join(" — ");
   }
-  function openLightbox(photos, index) {
-    current = { photos, index };
+  function openLightbox(i) {
+    index = i;
     show();
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
@@ -54,8 +48,7 @@
     lb.setAttribute("aria-hidden", "true");
   }
   function step(d) {
-    const n = current.photos.length;
-    current.index = (current.index + d + n) % n;
+    index = (index + d + photos.length) % photos.length;
     show();
   }
 
