@@ -11,7 +11,7 @@
  *              { src: "images/project-folder/photo-1.jpg", caption: "..." }
  *
  * Projects without photos show a neutral placeholder cover.
- * Delete the example blocks below once you add your real projects.
+ * Fill in title / location / caption when the information is ready.
  */
 
 const PROJECTS = [
@@ -20,20 +20,26 @@ const PROJECTS = [
     location: "Country / Province",
     year: "",
     summary: "",
-    photos: []
+    photos: [
+      { src: "images/project-1/01.jpg", caption: "" },
+      { src: "images/project-1/02.jpg", caption: "" },
+      { src: "images/project-1/03.jpg", caption: "" },
+      { src: "images/project-1/04.jpg", caption: "" },
+      { src: "images/project-1/05.jpg", caption: "" }
+    ]
   },
   {
     title: "Project name (to be added)",
     location: "Country / Province",
     year: "",
     summary: "",
-    photos: []
-  },
-  {
-    title: "Project name (to be added)",
-    location: "Country / Province",
-    year: "",
-    summary: "",
-    photos: []
+    photos: [
+      { src: "images/project-2/01.jpg", caption: "" },
+      { src: "images/project-2/02.jpg", caption: "" },
+      { src: "images/project-2/03.jpg", caption: "" },
+      { src: "images/project-2/04.jpg", caption: "" },
+      { src: "images/project-2/05.jpg", caption: "" },
+      { src: "images/project-2/06.jpg", caption: "" }
+    ]
   }
 ];
